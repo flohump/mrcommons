@@ -5,7 +5,7 @@
 #' @return List of magpie objects with results on country level, weight on country level, unit and description.
 #' @param products if "magpie" do UNIT (m3 --> MT) and name  conversion of the 2 magpie
 #' wood products, else "FAO" gives original ones
-#' @author David M Chen
+#' @author David M Chen, Florian Humpenoeder
 #' @seealso
 #' [mrfaocore::calcFAOmassbalance_pre()]
 #' @examples
@@ -56,13 +56,9 @@ calcTimberTradeBilateral <- function(products = "magpie") {
   unit <- "mio m3"
 
   if (products == "magpie") {
-    # FAO woodfuel stacking correction: FAO woodfuel statistics are widely reported
-    # in stacked m3 (stere) rather than solid m3, overstating volumes by ~35%.
-    # Standard stacking factor: 1 stere = 0.65 solid m3.
-    # Sources: FAO (2004) UWET Section 5.1.3; FAO/ITTO/UNECE (2020) Table 2.2.
-    out[, , "Wood fuel"] <- out[, , "Wood fuel"] * 0.65
     # Convert m3 to tDM using IPCC climate-region wood density (tDM per m3).
     # out has bilateral (im.ex) spatial dim, so apply density per importer country.
+    # FAO wood fuel is solid m3 under bark (JFSQ), so no stacking factor applies.
     woodDensity <- calcOutput("WoodDensity", aggregate = FALSE)
     for (im in getItems(out, dim = 1.1)) {
       d <- if (im %in% getCells(woodDensity)) as.numeric(woodDensity[im, , ]) else 0.5
