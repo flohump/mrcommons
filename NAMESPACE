@@ -7,12 +7,13 @@ export(calcClimateClass)
 export(calcConstructionWoodDemand)
 export(calcDemography)
 export(calcGovernanceIndicator)
-export(calcGrowingStock)
+export(calcGrowingStockFRA)
 export(calcGrowingStockNRF)
 export(calcGrowingStockPlantations)
 export(calcIntake)
 export(calcPhysicalInactivity)
 export(calcPlantEstablishCalib)
+export(calcSawlogShare)
 export(calcTimberDemand)
 export(calcTimberTradeBilateral)
 export(calcWoodDensity)
@@ -21,6 +22,7 @@ export(readFeedEfficiencyReg)
 export(readFeedShareReg)
 export(readHoulton2018)
 export(toolCalcIEAfromStructureMappingPEFE)
+export(toolGrowingStockEntries)
 export(toolPregnant)
 import(GDPuc)
 import(madrat)
@@ -114,7 +116,6 @@ importFrom(magclass,
   wrap
 )
 importFrom(magpiesets,
-  FRAnames,
   addLocation,
   findset,
   reporthelper,

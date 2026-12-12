@@ -1,0 +1,35 @@
+iso3;category;class;reason;firstYear
+CAF;nat_reg;not representative;stated total exceeds its rows (rows give 167.0), 0.27 Mha of rainforest inventory applied to 45 Mha;
+THA;nat_reg;no method;no derivation, FRA 2020 gave 94.16 and FRA 2025 145.84;
+GUY;nat_reg;no method;only a REDD+ reference level named;
+BWA;nat_reg;no method;national inventory not analysed;
+NAM;nat_reg;no method;expert estimate;
+MOZ;nat_reg;no method;linear series without stated basis, FRA 2020 gave 36.2 for all years;
+VEN;nat_reg;not representative;unweighted mean of four forest types;
+SAU;nat_reg;copy;value of a neighbouring country;
+YEM;nat_reg;copy;value of Oman;
+IRQ;nat_reg;copy;value of Iran;
+GRC;plantation;copy;natural forest value;
+MMR;plantation;copy;natural forest value;
+NGA;plantation;copy;whole-forest value;
+MDG;plantation;copy;natural forest value;
+PRK;plantation;copy;whole-forest value from a secondary source;
+SSD;plantation;copy;value of Uganda;
+LBY;plantation;copy;value of Egypt;
+THA;plantation;no method;round value, a FAO 2001 paper named;
+ZWE;plantation;no method;no derivation;
+ARG;plantation;volume at harvest;yield simulator, no estate value;
+IDN;plantation;volume at harvest;Acacia volume at harvest (200) mixed with Java teak, no estate value;
+DEU;other_planted;copy;natural forest value (volume split equally by area);
+BGR;other_planted;copy;natural forest value;
+GUF;other_planted;copy;natural forest value;
+DZA;other_planted;copy;whole-forest value;
+YEM;other_planted;copy;value of Oman;
+SAU;other_planted;copy;default shared with Yemen and Libya;
+MRT;other_planted;copy;whole-forest value;
+PYF;other_planted;copy;mean of other islands;
+ZAF;other_planted;copy;plantation value;
+JOR;other_planted;no method;no derivation;
+RUS;other_planted;no method;calculated data without basis, FRA 2020 gave the natural forest value;
+USA;other_planted;series break;per-ha value 35 (2000) to 105 (2010) on a flat area, entries before 2010 dropped;2010
+JPN;forest;series break;per-ha value 129 (2000) to 188 (2010) on a flat area while biomass per ha rises smoothly, categories reported from 2010 only, entries before 2010 dropped;2010

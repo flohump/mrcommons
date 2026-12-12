@@ -12,7 +12,6 @@
 #' calcOutput("GrowingStockNRF", indicator = "total", aggregate = TRUE)
 #' }
 #'
-#' @importFrom magpiesets FRAnames
 #' @export
 
 calcGrowingStockNRF <- function(indicator = "per_ha") {
@@ -21,9 +20,9 @@ calcGrowingStockNRF <- function(indicator = "per_ha") {
   if (indicator == "per_ha") {
     x <- out[, , grep(pattern = "gs_ha_", x = getNames(out), value = TRUE)]
     getNames(x) <- gsub(pattern = "gs_ha_", replacement = "", x = getNames(x))
-    getNames(x) <- FRAnames(getNames(x))
+    getNames(x) <- magpiesets::FRAnames(getNames(x))
     area <- readSource("FRA2025", "forest_area", convert = TRUE)
-    getNames(area) <- FRAnames(getNames(area))
+    getNames(area) <- magpiesets::FRAnames(getNames(area))
     vars <- intersect(getNames(area), getNames(x))
     x <- x[, , vars]
     weight <- area[, , vars]
@@ -34,7 +33,7 @@ calcGrowingStockNRF <- function(indicator = "per_ha") {
   } else if (indicator == "total") {
     x <- out[, , grep(pattern = "gs_tot_", x = getNames(out), value = TRUE)]
     getNames(x) <- gsub(pattern = "gs_tot_", replacement = "", x = getNames(x))
-    getNames(x) <- FRAnames(getNames(x))
+    getNames(x) <- magpiesets::FRAnames(getNames(x))
     x <- setYears(collapseNames(x[, "y2025", "Natural Forest"]), NULL)
     weight <- NULL
     unit <- "Mm3"

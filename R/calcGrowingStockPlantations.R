@@ -11,7 +11,6 @@
 #' calcOutput("GrowingStockPlantations", indicator = "total", aggregate = TRUE)
 #' }
 #'
-#' @importFrom magpiesets FRAnames
 #' @export
 
 calcGrowingStockPlantations <- function(indicator = "per_ha") {
@@ -20,9 +19,9 @@ calcGrowingStockPlantations <- function(indicator = "per_ha") {
   if (indicator == "per_ha") {
     x <- out[, , grep(pattern = "gs_ha_", x = getNames(out), value = TRUE)]
     getNames(x) <- gsub(pattern = "gs_ha_", replacement = "", x = getNames(x))
-    getNames(x) <- FRAnames(getNames(x))
+    getNames(x) <- magpiesets::FRAnames(getNames(x))
     area <- readSource("FRA2025", "forest_area", convert = TRUE)
-    getNames(area) <- FRAnames(getNames(area))
+    getNames(area) <- magpiesets::FRAnames(getNames(area))
     vars <- intersect(getNames(area), getNames(x))
     x <- x[, , vars]
     weight <- area[, , vars] + 10^-10
@@ -43,7 +42,7 @@ calcGrowingStockPlantations <- function(indicator = "per_ha") {
   } else if (indicator == "total") {
     x <- out[, , grep(pattern = "gs_tot_", x = getNames(out), value = TRUE)]
     getNames(x) <- gsub(pattern = "gs_tot_", replacement = "", x = getNames(x))
-    getNames(x) <- FRAnames(getNames(x))
+    getNames(x) <- magpiesets::FRAnames(getNames(x))
 
     xPlant <- setYears(collapseNames(x[, "y2025", "Plantations"]), NULL)
     xPlanted <- setYears(collapseNames(x[, "y2025", "Managed Forest"]), NULL)
@@ -63,6 +62,6 @@ calcGrowingStockPlantations <- function(indicator = "per_ha") {
               weight = weight,
               min = 0,
               unit = unit,
-              description = "Calculates Growing stocks in plantations as reported by 
+              description = "Calculates Growing stocks in plantations as reported by
               Forest Resources Assessment Data 2025."))
 }
